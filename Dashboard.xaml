@@ -7,7 +7,7 @@
              xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
              xmlns:local="clr-namespace:Pointage"
              mc:Ignorable="d" 
-             d:DesignHeight="850" d:DesignWidth="1200">
+             d:DesignHeight="680" d:DesignWidth="1200">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="8*"/>
@@ -132,12 +132,12 @@
                                 <TextBlock Text="Impressions" Grid.Column="0" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" />
                                 <StackPanel Grid.Column="1" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal">
                                     <TextBlock Text="10k" FontWeight="SemiBold" Margin="5 0" />
-                                    <ProgressBar Margin="5 0" Width="100" Height="8" Foreground="#FFFFFF13" Background="#FFEBEB8" BorderBrush="#FFF3F349" Value="78" />
+                                    <ProgressBar Margin="5 0" Width="100" Height="8" Foreground="#FFFFFF13" Background="#FFEBEB" BorderBrush="#FFF3F349" Value="78" />
                                     <TextBlock Text="12k" FontWeight="SemiBold" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal">
                                     <TextBlock Text="10k" FontWeight="SemiBold" Margin="5 0" />
-                                    <ProgressBar Margin="5 0" Width="100" Height="8" Foreground="#FFFFFF13" Background="#FFEBEB8" BorderBrush="#FFF3F349" Value="78" />
+                                    <ProgressBar Margin="5 0" Width="100" Height="8" Foreground="#FFFFFF13" Background="#FFEBEB" BorderBrush="#FFF3F349" Value="48" />
                                     <TextBlock Text="12k" FontWeight="SemiBold" />
                                 </StackPanel>
                             </Grid>
@@ -146,5 +146,26 @@
                 </WrapPanel>
             </StackPanel>
         </Grid>
+        <StackPanel Grid.Column="1" Background="White">
+            <WrapPanel VerticalAlignment="Top" Margin="20 20 20 10" HorizontalAlignment="Center">
+                <Button Style="{StaticResource MaterialDesignFloatingActionButton}" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="Black">
+                    <StackPanel Margin="-5">
+                        <materialDesign:PackIcon Kind="BellOutline"/>
+                    </StackPanel>
+                </Button>
+                <Button Background="#FFFFCCFA" BorderBrush="#FFFFCCFA" Foreground="#FFF0689E" Margin="10" Height="40">
+                    <WrapPanel HorizontalAlignment="Center">
+                        <materialDesign:PackIcon Kind="GhostOutline" Width="25" Height="25" />
+                        <TextBlock Text="2 New Updates" VerticalAlignment="Center" FontWeight="SemiBold" Margin="10 0" />
+                    </WrapPanel>
+                </Button>
+                <Button Style="{StaticResource MaterialDesignFloatingActionButton}" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="Black">
+                    <StackPanel Margin="-5">
+                        <materialDesign:PackIcon Kind="UserOutline"/>
+                    </StackPanel>
+                </Button>
+            </WrapPanel>
+            <Calendar Margin="45 10"/>
+        </StackPanel>
     </Grid>
 </UserControl>

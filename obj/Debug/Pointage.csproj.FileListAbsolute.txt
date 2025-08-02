@@ -30,3 +30,5 @@ C:\Users\SAFIDY\source\repos\Pointage\bin\Debug\Microsoft.Xaml.Behaviors.xml
 C:\Users\SAFIDY\source\repos\Pointage\obj\Debug\Pointage.exe.config
 C:\Users\SAFIDY\source\repos\Pointage\obj\Debug\App.baml
 C:\Users\SAFIDY\source\repos\Pointage\obj\Debug\Pointage.csproj.Up2Date
+C:\Users\SAFIDY\source\repos\Pointage\obj\Debug\Dashboard.g.cs
+C:\Users\SAFIDY\source\repos\Pointage\obj\Debug\Dashboard.baml

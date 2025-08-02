@@ -23,6 +23,10 @@ namespace Pointage
         public MainWindow()
         {
             InitializeComponent();
+            this.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+
+            RendrePages.Children.Clear();
+            RendrePages.Children.Add(new Dashboard());
         }
     }
 }

@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\SAFIDY\\source\\repos\\Pointage\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5F7EBD3E-F3C0-41AD-9433-629A011573E5}|Pointage.csproj|c:\\users\\safidy\\source\\repos\\pointage\\dashboard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{5F7EBD3E-F3C0-41AD-9433-629A011573E5}|Pointage.csproj|solutionrelative:dashboard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{5F7EBD3E-F3C0-41AD-9433-629A011573E5}|Pointage.csproj|c:\\users\\safidy\\source\\repos\\pointage\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{5F7EBD3E-F3C0-41AD-9433-629A011573E5}|Pointage.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     }
   ],
   "DocumentGroupContainers": [
@@ -31,13 +31,13 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Dashboard.xaml",
-              "DocumentMoniker": "C:\\Users\\SAFIDY\\source\\repos\\Pointage\\Dashboard.xaml",
-              "RelativeDocumentMoniker": "Dashboard.xaml",
-              "ToolTip": "C:\\Users\\SAFIDY\\source\\repos\\Pointage\\Dashboard.xaml",
-              "RelativeToolTip": "Dashboard.xaml",
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\SAFIDY\\source\\repos\\Pointage\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "MainWindow.xaml",
+              "ToolTip": "C:\\Users\\SAFIDY\\source\\repos\\Pointage\\MainWindow.xaml",
+              "RelativeToolTip": "MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-07-23T11:41:04.98Z",
+              "WhenOpened": "2025-07-31T13:51:38.12Z",
               "EditorCaption": ""
             }
           ]
