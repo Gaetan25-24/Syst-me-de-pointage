@@ -1,0 +1,220 @@
+﻿<UserControl x:Class="Pointage.Formulaire.Enseignant"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Pointage.Formulaire"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="680" d:DesignWidth="1200">
+    <UserControl.Resources>
+        <!-- Style de base pour TextBox Material -->
+        <Style x:Key="BaseMaterialTextBox" TargetType="TextBox">
+            <Setter Property="BorderBrush" Value="#3F51B5" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="12,8,12,8" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground" Value="#212121" />
+            <Setter Property="CaretBrush" Value="#3F51B5" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                Background="{TemplateBinding Background}">
+                            <Grid>
+                                <ScrollViewer x:Name="PART_ContentHost" 
+                                              Margin="{TemplateBinding Padding}" 
+                                              VerticalAlignment="Center"/>
+                                <TextBlock x:Name="Hint" 
+                                           Text="{TemplateBinding Tag}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           Foreground="#757575"
+                                           VerticalAlignment="Center"
+                                           Margin="12,0,12,0"
+                                           Visibility="Collapsed">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource AncestorType=TextBox}}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource AncestorType=TextBox}}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=TextBox}}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#FF4081" />
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#FF4081" />
+                    <Setter Property="BorderThickness" Value="0,0,0,2" />
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect Color="#FF4081" ShadowDepth="2" BlurRadius="8" Opacity="0.3" />
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Style pour la barre de recherche -->
+        <Style x:Key="SearchTextBox" TargetType="TextBox" BasedOn="{StaticResource BaseMaterialTextBox}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Grid>
+                            <Border x:Name="border" 
+                                    BorderBrush="{TemplateBinding BorderBrush}" 
+                                    BorderThickness="{TemplateBinding BorderThickness}" 
+                                    Background="{TemplateBinding Background}">
+                                <Grid>
+                                    <ScrollViewer x:Name="PART_ContentHost" 
+                                                  Margin="36,8,12,8" 
+                                                  VerticalAlignment="Center"/>
+                                    <materialDesign:PackIcon 
+                                        Kind="Magnify" 
+                                        VerticalAlignment="Center" 
+                                        Margin="12,0,0,0" 
+                                        Foreground="#757575"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <!-- Ajoute un ScrollViewer si le contenu déborde -->
+    <Grid Background="#F5F5F5">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <materialDesign:Card 
+                Margin="40" 
+                Padding="28"
+                Width="500"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <StackPanel>
+                    <!-- Titre et Avatar -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 0 0 24">
+                        <materialDesign:PackIcon Kind="AccountCircle" Width="48" Height="48" Foreground="#3F51B5" Margin="0,0,12,0"/>
+                        <TextBlock Text="Formulaire Enseignant" 
+                                   FontSize="22" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#3F51B5" 
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Formulaire -->
+                    <StackPanel Margin="0 0 0 12">
+                        <TextBox Margin="0 8"
+                                 Tag="Nom"
+                                 materialDesign:HintAssist.Hint="Entrer votre nom"
+                                 materialDesign:HintAssist.IsFloating="True"
+                                 Style="{StaticResource BaseMaterialTextBox}" />
+                        <TextBox Margin="0 8"
+                                 Tag="Prénom"
+                                 materialDesign:HintAssist.Hint="Entrer votre prénom"
+                                 materialDesign:HintAssist.IsFloating="True"
+                                 Style="{StaticResource BaseMaterialTextBox}" />
+                        <TextBox Margin="0 8"
+                                 Tag="Matricule"
+                                 materialDesign:HintAssist.Hint="Entrer votre matricule"
+                                 materialDesign:HintAssist.IsFloating="True"
+                                 Style="{StaticResource BaseMaterialTextBox}" />
+                        <TextBox Margin="0 8"
+                                 Tag="Adresse"
+                                 materialDesign:HintAssist.Hint="Entrer votre adresse"
+                                 materialDesign:HintAssist.IsFloating="True"
+                                 Style="{StaticResource BaseMaterialTextBox}" />
+                    </StackPanel>
+
+                    <!-- Barre de recherche -->
+                    <TextBox Margin="0 16 0 8"
+                             Tag="Rechercher..."
+                             materialDesign:HintAssist.Hint="Rechercher un enseignant"
+                             materialDesign:HintAssist.IsFloating="True"
+                             Style="{StaticResource SearchTextBox}"
+                             Width="260" />
+
+                    <!-- Tableau des enseignants -->
+                    <DataGrid x:Name="EnseignantsDataGrid"
+                              Margin="0 8"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              BorderBrush="#3F51B5"
+                              BorderThickness="1"
+                              Width="460"
+                              Height="160"
+                              Background="Transparent"
+                              Foreground="#212121"
+                              RowBackground="#FAFAFA"
+                              AlternatingRowBackground="#F5F5F5">
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#E3F2FD" />
+                                <Setter Property="Foreground" Value="#3F51B5" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                            </Style>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Foreground" Value="#212121" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#E3F2FD" />
+                                        <Setter Property="Foreground" Value="#212121" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.Resources>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="*" />
+                            <DataGridTextColumn Header="Prénom" Binding="{Binding Prenom}" Width="*" />
+                            <DataGridTextColumn Header="Matricule" Binding="{Binding Matricule}" Width="*" />
+                            <DataGridTextColumn Header="Adresse" Binding="{Binding Adresse}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Boutons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 24 0 0">
+                        <Button Content="Valider"
+                                Margin="10"
+                                Padding="16 6"
+                                Style="{DynamicResource MaterialDesignRaisedButton}"
+                                Width="100" />
+                        <Button Content="Annuler"
+                                Margin="10"
+                                Padding="16 6"
+                                Style="{DynamicResource MaterialDesignOutlinedButton}"
+                                Width="100" />
+                    </StackPanel>
+                </StackPanel>
+            </materialDesign:Card>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
